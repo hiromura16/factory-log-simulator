@@ -2,7 +2,12 @@
 
 from concurrent.futures import ThreadPoolExecutor
 
-from test_preset_editor import EDITOR, bundled, client, draft, get, match  # noqa: F401
+import test_preset_editor as editor
+from test_preset_editor import EDITOR, draft, get, match
+
+# Pytestはテストモジュールの属性から再利用するfixtureを登録する。
+client = editor.client
+bundled = editor.bundled
 
 
 def test_legacy_create_only_and_preserves_editor_revision(client, bundled):
