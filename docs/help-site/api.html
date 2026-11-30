@@ -126,6 +126,7 @@ curl -fsS &quot;$base/api/preview&quot; \
 </tbody>
 </table>
 <p><code>POST</code> と <code>PUT</code> の本文には <code>Content-Type: application/json</code> を指定します。更新・削除は <code>If-Match</code> がなければ428、版が変わっていれば412です。412では最新の版を取得して差分を確認します。同梱のひな型に対する保存・削除は403です。検証エラーの422では <code>detail</code> の項目と説明を確認します。</p>
+<p>旧APIの `POST /api/presets/{identity}` も新規登録専用です。既存IDは409で拒否し、上書きしません。既存を変更するクライアントは、編集APIで現在版を取得し、上表の条件付き `PUT` を使ってください。</p>
 <p>AIには照会、検証、プレビューを使う方針を伝えます。プリセットの保存・削除は運用者の指示を確認してから行い、外部書き込みや公開は、実行画面または実行APIで条件と承認手順を確認します。<a href="/help/presets.html">画面での操作</a> · <a href="/help/ai.html">テンプレート作成ハーネス</a></p>
 <h2 id="このアプリで取得できる結果">このアプリで取得できる結果</h2>
 <p><code>GET /source/events</code> は新しいイベントから返し、<code>GET /source/logs/download</code> は直近N件の本文を古い順にUTF-8テキストで返します。<code>status</code> は完全一致の配送状態です。</p>
